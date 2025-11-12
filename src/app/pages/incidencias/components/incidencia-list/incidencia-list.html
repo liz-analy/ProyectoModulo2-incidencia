@@ -1,0 +1,65 @@
+<div class="row text-center my-4">
+  <h1>Lista de Incidentes</h1>
+</div>
+
+<div class="container my-5">
+  <div class="row">
+    <div class="col-10 text-end">
+      <button class="btn btn-primary" (click)="onAddIncidencia()">
+        Agregar
+      </button>
+    </div>
+  </div>
+</div> 
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-10">
+      <div class="row">
+        <div class="col">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Problema</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Prioridad</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Asignado</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (incidencia of incidencias$ | async; track incidencia.id) {
+              <tr>
+                <th scope="row">{{ incidencia.id }}</th>
+                <td>{{ incidencia.title }}</td>
+                <td>{{ incidencia.description }}</td>
+                <td>{{ incidencia.priority }}</td>
+                <td>{{ incidencia.status }}</td>
+                <td>{{ incidencia.assignedTo }}</td>
+                <td>{{ incidencia.createdAt }}</td>
+                <td class="d-flex gap-2">
+                  <button class="btn btn-warning btn-sm" (click)="onEditIncidencia(incidencia.id)"
+                  [disabled]="isDeleting() === incidencia.id">
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" (click)="onDeleteIncidencia(incidencia.id)"
+                    [disabled]="isDeleting() === incidencia.id">
+                    {{ isDeleting() === incidencia.id ? 'Eliminando...' : 'Eliminar' }}
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="6" class="text-center">No hay usuarios registrados</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

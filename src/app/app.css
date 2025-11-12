@@ -1,0 +1,11 @@
+/* Sidebar normal */
+.sidebar-container {
+  width: 250px;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* Sidebar colapsado */
+.sidebar-collapsed {
+  margin-left: -250px;
+}

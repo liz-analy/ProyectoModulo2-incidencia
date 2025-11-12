@@ -1,0 +1,72 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin",
+      "name": "Administrador del Sistema"
+    },
+    {
+      "id": "2",
+      "username": "liz",
+      "password": "123456",
+      "role": "user",
+      "name": "Lizseth Analy"
+    },
+    {
+      "id": "6481",
+      "name": "Angelica Flores",
+      "username": "angi.flores",
+      "password": "password123",
+      "role": "USER"
+    }
+  ],
+  "incidents": [
+    {
+      "title": "Falla de conexión WiFi",
+      "description": "El usuario no puede conectarse a la red inalámbrica institucional.",
+      "priority": "Alta",
+      "status": "Pendiente",
+      "assignedTo": "Lizseth Analy",
+      "createdAt": "2025-03-01T09:30:00",
+      "id": "1"
+    },
+    {
+      "title": "Computadora no enciende",
+      "description": "Al presionar el botón de encendido no responde.",
+      "priority": "Baja",
+      "status": "Resuelta",
+      "assignedTo": "Técnico Juan",
+      "createdAt": "2025-03-02T10:15:00",
+      "id": "2"
+    },
+    {
+      "title": "Error en sistema de inventario",
+      "description": "El sistema lanza un error 500 al intentar registrar productos.",
+      "priority": "Media",
+      "status": "Pendiente",
+      "assignedTo": "Equipo de Desarrollo",
+      "createdAt": "2025-03-02T14:22:00",
+      "id": "3"
+    },
+    {
+      "id": "4",
+      "title": "Error en el sistema de login",
+      "description": "Los usuarios no pueden iniciar sesión desde la web.",
+      "priority": "Alta",
+      "status": "Pendiente",
+      "assignedTo": "Juan Pérez",
+      "createdAt": "2024-11-01T10:00:00"
+    },
+    {
+      "title": "Pantalla azul del sistema",
+      "description": "El equipo del usuario presenta pantallas azules aleatorias.",
+      "priority": "Media",
+      "status": "Resuelta",
+      "assignedTo": "Soporte Técnico",
+      "createdAt": "2025-03-04T12:50:00",
+      "id": "5"
+    }
+  ]
+}
