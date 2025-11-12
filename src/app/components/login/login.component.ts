@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -7,10 +7,9 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
-  standalone: true,
   imports: [CommonModule, FormsModule, ReactiveFormsModule]
 })
-export class LoginComponent {
+export default class LoginComponent implements OnInit {
   loginForm: FormGroup;
   error: string = '';
 
@@ -25,6 +24,12 @@ export class LoginComponent {
     });
   }
 
+  ngOnInit() {
+    if (this.authService.currentUserValue) {
+      this.router.navigate(['/incidencia']);
+    }
+  }
+
   onSubmit() {
     if (this.loginForm.invalid) {
       return;
@@ -35,11 +40,10 @@ export class LoginComponent {
       this.loginForm.get('password')?.value
     ).subscribe({
       next: () => {
-      
-        window.location.href = '/';
+        this.router.navigate(['/incidencia']);
       },
       error: (error) => {
-        this.error = error.message;
+        this.error = error.message || 'Usuario o contraseña incorrectos';
       }
     });
   }

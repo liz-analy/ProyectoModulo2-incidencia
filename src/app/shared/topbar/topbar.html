@@ -21,12 +21,13 @@
         data-bs-toggle="dropdown"
       >
         <i class="bi bi-person-circle fs-4"></i>
+         <span class="ms-2">{{ user()?.username ?? 'Invitado' }}</span>
       </a>
 
       <ul class="dropdown-menu dropdown-menu-end shadow">
         <li><a class="dropdown-item" href="#">Mi Perfil</a></li>
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item text-danger" href="#">Cerrar Sesión</a></li>
+        <li><a class="dropdown-item text-danger" href="#" (click)="authService.logout()">Cerrar Sesión</a></li>
       </ul>
     </div>
 

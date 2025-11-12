@@ -1,18 +1,25 @@
-<div class="row bg-secondary text-white border-bottom border-dark">
-  <div class="col-12 text-center py-4">
-    <app-topbar  (toggleSidebar)="onToggleSidebar()"></app-topbar>
+<ng-container *ngIf="authService.currentUserValue; else loginView">
+  <div class="row bg-secondary text-white border-bottom border-dark">
+    <div class="col-12 text-center py-4">
+      <app-topbar (toggleSidebar)="onToggleSidebar()"></app-topbar>
+    </div>
   </div>
-</div>
 
-<div class="row p-2">
-  <div
+  <div class="row p-2">
+    <div
       id="sidebar-container"
       class="sidebar-container col-2 bg-info-subtle"
       [class.sidebar-collapsed]="isSidebarCollapsed"
-      style="height: 100vh;">
-    <app-sidebar></app-sidebar>
+      style="height: 100vh;"
+    >
+      <app-sidebar></app-sidebar>
+    </div>
+    <div class="col">
+      <router-outlet></router-outlet>
+    </div>
   </div>
-  <div class="col">
-    <router-outlet></router-outlet>
-</div>
-</div>
+</ng-container>
+
+<ng-template #loginView>
+  <router-outlet></router-outlet>
+</ng-template>
